@@ -81,5 +81,29 @@ Ao usar qualquer comando ou funcionalidade do bot, você declara que leu e conco
 <p>Dúvidas, pedidos sobre seus dados ou denúncias: <strong>{{CONTACT}}</strong></p>
 
 </main>
+<script>
+// Só para quando a página é aberta no navegador: troca os campos do molde por textos padrão.
+// Dentro do Discord o próprio bot faz essa troca (com o nome certo de cada bot) e ignora este bloco.
+// Dica: abrir com ?bot=Recepcionista mostra o nome do bot no lugar do texto padrão.
+(function () {
+  var A = String.fromCharCode(123, 123), B = String.fromCharCode(125, 125);
+  var q = new URLSearchParams(location.search);
+  var valores = {
+    BOT_NAME: (q.get("bot") || "bot do servidor Panelinha").slice(0, 60),
+    OWNER: "Safe Café",
+    CONTACT: "a administração do servidor Panelinha, no Discord"
+  };
+  function trocar(t) {
+    for (var k in valores) { t = t.split(A + k + B).join(valores[k]); }
+    return t;
+  }
+  document.title = trocar(document.title);
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var n;
+  while ((n = w.nextNode())) {
+    if (n.nodeValue.indexOf(A) !== -1) { n.nodeValue = trocar(n.nodeValue); }
+  }
+})();
+</script>
 </body>
 </html>
